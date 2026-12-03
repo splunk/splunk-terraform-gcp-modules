@@ -56,3 +56,21 @@ variable "pubsub_to_splunk_template_version" {
     description = "Cloud pubsub to Splunk template version"
     type = string
 }
+
+variable "subnetwork" {
+    description = "Worker subnetwork, as regions/REGION/subnetworks/NAME or a full URL for Shared VPC"
+    type        = string
+    default     = null
+}
+
+variable "ip_configuration" {
+    description = "Worker IP mode: WORKER_IP_PUBLIC or WORKER_IP_PRIVATE"
+    type        = string
+    default     = null
+}
+
+variable "service_account_email" {
+    description = "Worker service account email"
+    type        = string
+    default     = null
+}

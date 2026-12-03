@@ -6,6 +6,9 @@ resource "google_dataflow_job" "scdm_dataflow_job" {
     temp_gcs_location = "gs://${var.temp_gcs_location}/tmp"
     max_workers = var.max_workers
     machine_type = "n2-standard-2"
+    subnetwork = var.subnetwork
+    ip_configuration = var.ip_configuration
+    service_account_email = var.service_account_email
     parameters = {
         # https://cloud.google.com/dataflow/docs/guides/templates/provided-streaming#pubsub-to-splunk
         inputSubscription = var.pubsub_subscription
